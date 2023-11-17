@@ -1,0 +1,34 @@
+import React, { useState } from 'react';
+import axios from 'axios';
+
+const Register = () => {
+  const [userData, setUserData] = useState({ name: '', email: '', password: '' });
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    registerUser(userData);
+  };
+
+  const registerUser = (userData) => {
+    axios.post('http://localhost:5000/register', userData)
+      .then(response => {
+        console.log(response.data);
+        // Handle successful registration, e.g., redirect to login page
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        // Handle errors, e.g., display a message to the user
+      });
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="text" placeholder="Name" value={userData.name} onChange={e => setUserData({ ...userData, name: e.target.value })} />
+      <input type="email" placeholder="Email" value={userData.email} onChange={e => setUserData({ ...userData, email: e.target.value })} />
+      <input type="password" placeholder="Password" value={userData.password} onChange={e => setUserData({ ...userData, password: e.target.value })} />
+      <button type="submit">Register</button>
+    </form>
+  );
+};
+
+export default Register;
