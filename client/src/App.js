@@ -4,12 +4,12 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Login from './views/Login';
 import Register from './views/Register';
 import Home from './views/Home';
-// import NavBar from './views/NavBar';
+import NavBar from './partials/NavBar';
 
 function App() {
   return (
     <Router>
-      {/* <NavBar /> */ }
+      <NavBar /> 
       <Routes>
         <Route path="/login" element={<Login />} /> {/* Updated route declaration */}
         <Route path="/register" element={<Register />} />
