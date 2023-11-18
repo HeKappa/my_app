@@ -1,6 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
+const cors = require('cors');
 
 // Import routes
 const userRoutes = require('./routes/userRoutes'); // Adjust the path as necessary
@@ -13,6 +14,8 @@ const app = express();
 
 //  JSON middleware
 app.use(express.json());
+// CORS middleware This should come before your route definitions
+app.use(cors()); 
 
 // MongoDB connection
 mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })

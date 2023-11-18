@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const Register = () => {
   const [userData, setUserData] = useState({ name: '', email: '', password: '' });
 
+  const navigate = useNavigate();
+  
   const handleSubmit = (e) => {
     e.preventDefault();
     registerUser(userData);
@@ -14,10 +17,11 @@ const Register = () => {
       .then(response => {
         console.log(response.data);
         // Handle successful registration, e.g., redirect to login page
+        navigate('/login');
       })
       .catch(error => {
         console.error('Error:', error);
-        // Handle errors, e.g., display a message to the user
+        
       });
   };
 

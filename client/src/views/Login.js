@@ -4,14 +4,14 @@ import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
   const [userData, setUserData] = useState({ email: '', password: '' });
-  const history = useNavigate();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       const response = await axios.post('http://localhost:5000/login', userData);
       localStorage.setItem('token', response.data.token);
-      history.push('/home');
+      navigate('/home');
     } catch (error) {
       console.error('Error:', error);
     }
