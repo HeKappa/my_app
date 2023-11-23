@@ -11,14 +11,14 @@ dotenv.config();
 
 // Create an Express application
 const app = express();
-
+app.use(cors()); 
 //  JSON middleware
 app.use(express.json());
 // CORS middleware This should come before your route definitions
-app.use(cors()); 
+
 
 // MongoDB connection
-mongoose.connect(process.env.MONGODB_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connected to MongoDB'))
   .catch(err => console.error('Could not connect to MongoDB:', err));
 

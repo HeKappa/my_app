@@ -1,28 +1,36 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const NavBar = () => {
+  const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true'; // Adjust according to your state management
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem('token'); // Clear the auth token
+    localStorage.setItem('isLoggedIn', 'false'); // Update login state
+    // Redirect to home or login page as needed
+    navigate('/home');
+  };
+
+
+
+
   return (
-    <nav className="bg-blue-500 text-white shadow-lg">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex justify-between">
-          <div className="flex space-x-7">
-            <div>
-              {/* Website Logo */}
-              <Link to="/" className="flex items-center py-4 px-2">
-                <span className="font-semibold text-xl tracking-tight">TravelApp</span>
-              </Link>
-            </div>
-            {/* Primary Navbar items */}
-            <div className="hidden md:flex items-center space-x-1">
-              <Link to="/home" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Home</Link>
-              <Link to="/login" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Login</Link>
-              <Link to="/register" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Register</Link>
-            </div>
-          </div>
-        </div>
-      </div>
-      
+    <nav className="bg-blue-500 text-white shadow-lg flex justify-between space-x-7">
+              <Link to="/home" className="flex items-center py-4 px-2 font-semibold text-xl tracking-tight">TravelApp Home</Link>
+              {!isLoggedIn ? (
+                    <>
+                      <Link to="/login" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Login</Link>
+                      <Link to="/register" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Register</Link>
+                    </>
+                ) : (
+                    <>
+                      <Link to="/suggestions" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Suggestions</Link>
+                      <Link to="/tripPlanning" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300">Planning</Link>  
+                      <Link to="/userProfile" className="py-4 px-2 text-white rounded hover:bg-blue-700 transition duration-300 ">My Profile</Link>                 
+                      <button onClick={handleLogout} className="hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Logout</button>
+                    </>
+              )}
     </nav>
   );
 };

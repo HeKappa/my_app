@@ -1,21 +1,21 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userControllers');
-const User = require('../models/userModels');
 const authMiddleware = require('../middleware/authMiddleware');
 
+// POST /register - Register a new user
 router.post('/register', userController.registerUser);
 
+// POST /login - Log in a user and return a token
 router.post('/login', userController.loginUser);
 
-router.get('/userProfile', authMiddleware, async (req, res) => {
-    try {
-        // Assuming req.user is set by the authMiddleware
-        const user = await User.findById(req.user.id);
-        res.json(user);
-    } catch (error) {
-        res.status(500).send('Server error');
-    }
-});
+// GET /api/user/profile - Get the user profile for the logged-in user
+router.get('/userProfile', authMiddleware, userController.getUserProfile);
+
+router.put('/userProfile', authMiddleware, userController.updateUserProfile);
+
+router.get('/searchUsers', authMiddleware, userController.getUsersByName);
+
+router.get('/viewProfile/:name', authMiddleware, userController.getSingleUserByName);
 
 module.exports = router;

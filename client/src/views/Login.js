@@ -11,6 +11,7 @@ const Login = () => {
     try {
       const response = await axios.post('http://localhost:5000/login', userData);
       localStorage.setItem('token', response.data.token);
+      localStorage.setItem('isLoggedIn', 'true'); // Set the login flag
       navigate('/home');
     } catch (error) {
       console.error('Error:', error);

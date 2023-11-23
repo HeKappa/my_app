@@ -5,13 +5,10 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  travelPreferences: {
-    destinations: [String],
-    budgetRange: String,
-    accommodationPreferences: [String],
-    transportModes: [String],
-    activities: [String]
-  }
+  destinations: [String],
+  accommodationPreferences: [String],
+  transportModes: [String],
+  activities: [String]
 });
 
 userSchema.pre('save', async function (next) {
@@ -22,6 +19,4 @@ userSchema.pre('save', async function (next) {
 });
 
 
-const User = mongoose.model('User', userSchema);
-
-module.exports = User;
+module.exports = mongoose.model('User', userSchema);;

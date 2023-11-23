@@ -4,6 +4,15 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
+import axios from 'axios';
+
+// Axios interceptor to attach the token to every request
+axios.interceptors.request.use(function (config) {
+    const token = localStorage.getItem('token'); // Adjust based on where you store the token
+    config.headers.Authorization = token ? `Bearer ${token}` : '';
+    return config;
+});
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>

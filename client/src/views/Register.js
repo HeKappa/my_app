@@ -3,12 +3,19 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
 const Register = () => {
-  const [userData, setUserData] = useState({ name: '', email: '', password: '' });
+  const [userData, setUserData] = useState({ name: '', email: '', password: '', travelPreferences: {
+    destinations: [],
+    budgetRange: '',
+    accommodationPreferences: [],
+    transportModes: [],
+    activities: []
+}});
 
   const navigate = useNavigate();
   
   const handleSubmit = (e) => {
     e.preventDefault();
+    // client side error handling here
     registerUser(userData);
   };
 
