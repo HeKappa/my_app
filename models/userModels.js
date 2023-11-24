@@ -8,7 +8,10 @@ const userSchema = new mongoose.Schema({
   destinations: [String],
   accommodationPreferences: [String],
   transportModes: [String],
-  activities: [String]
+  activities: [String],
+  followers: [String],
+  following: [String],
+  posts:[String]
 });
 
 userSchema.pre('save', async function (next) {
@@ -19,4 +22,4 @@ userSchema.pre('save', async function (next) {
 });
 
 
-module.exports = mongoose.model('User', userSchema);;
+module.exports = mongoose.model('User', userSchema);

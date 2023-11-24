@@ -18,4 +18,6 @@ router.get('/searchUsers', authMiddleware, userController.getUsersByName);
 
 router.get('/viewProfile/:name', authMiddleware, userController.getSingleUserByName);
 
+router.post('/makePost',  authMiddleware, userController.makePost);
+
 module.exports = router;

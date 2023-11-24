@@ -11,7 +11,9 @@ const UserPreferences = () => {
         destinations: [],
         accommodationPreferences: [],
         transportModes: [],
-        activities: []
+        activities: [],
+        followers: [],
+        followeing: []
     });
     
     const [error, setError] = useState('');

@@ -43,10 +43,10 @@ const SearchBar = () => {
                 placeholder="Search by username..." 
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="border rounded p-2 items-center w-1/2 justify-center"
+                className="border rounded p-2  w-1/2 "
             />
             {showDropdown && Array.isArray(results) && (
-                <div className="absolute top-full left-0 right-0 mt-1 border rounded bg-white ">
+                <div className=" top-full  border rounded p-2  w-1/2 ">
                     {results.length > 0 ? (
                         results.map(user => (
                             <div key={user.password} className="p-2 hover:bg-gray-100" onClick={() => handleResultClick(user.name)}>

@@ -10,7 +10,10 @@ const UserProfile = () => {
         destinations: [],
         accommodationPreferences: [],
         transportModes: [],
-        activities: []
+        activities: [],
+        followers: [],
+        following: [],
+        posts: []
     });
 
     const [error, setError] = useState('');
@@ -32,7 +35,7 @@ const UserProfile = () => {
     return (
         <div className="p-6">
             <h1 className="text-2xl font-semibold text-gray-800 mb-4">User Profile</h1>
-        
+
             <div className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
                 <h2 className="text-lg font-semibold text-gray-700 mb-2">Personal Details</h2>
                 <p><strong>Name:</strong> {userData.name}</p>
@@ -69,6 +72,22 @@ const UserProfile = () => {
                     <ul className="list-disc list-inside">
                         {userData.activities.map(activity => (
                             <li key={activity}>{activity}</li>
+                        ))}
+                    </ul>
+                </div>
+                <div>
+                    <strong>Followers:</strong>
+                    <ul className="list-disc list-inside">
+                        {userData.followers.map(follower => (
+                            <li key={follower}>{follower}</li>
+                        ))}
+                    </ul>
+                </div>
+                <div>
+                    <strong>Following:</strong>
+                    <ul className="list-disc list-inside">
+                        {userData.following.map(follow => (
+                            <li key={follow}>{follow}</li>
                         ))}
                     </ul>
                 </div>

@@ -46,7 +46,9 @@ const getUserProfile = async (req, res) => {
           destinations: req.user.destinations,
           accommodationPreferences: req.user.accommodationPreferences,
           transportModes: req.user.transportModes,
-          activities: req.user.activities
+          activities: req.user.activities,
+          followers: req.user.followers,
+          following: req.user.following
           // Add other user fields that you want to return
       });
   } catch (error) {
@@ -75,7 +77,12 @@ const updateUserProfile = async (req, res) => {
         const updatedUserData = {
             name: user.name,
             email: user.email,
-            travelPreferences: user.travelPreferences // Include other fields as needed
+            destinations: req.user.destinations,
+            accommodationPreferences: req.user.accommodationPreferences,
+            transportModes: req.user.transportModes,
+            activities: req.user.activities,
+            followers: req.user.followers,
+            following: req.user.following // Include other fields as needed
         };
         res.status(200).send(updatedUserData);
     } catch (error) {
@@ -107,11 +114,24 @@ const getSingleUserByName = async (req, res) => {
     }
 };
 
+const makePost = async (req, res) => {
+    const userId = req.user._id;
+
+    // Find the user and update their profile
+    const user = await User.findById(userId);
+    if (!user) {
+        return res.status(404).send({ error: 'User not found' });
+    }
+    user.posts.concat(req.body.params.post);
+
+};
+
 module.exports = {
     registerUser,
     loginUser,
     getUserProfile,
     updateUserProfile,
     getUsersByName,
-    getSingleUserByName
+    getSingleUserByName,
+    makePost
   };
